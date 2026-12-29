@@ -45,7 +45,7 @@ def clip(prompt, seconds, path):
     head = {"Authorization": f"Bearer {AGNES_KEY}"}
     body = {"model": MODEL, "prompt": prompt, "mode": "text", "seconds": str(seconds),
             "size": "720P", "aspect_ratio": "9:16", "n": 1}
-    for _ in range(40):  # kolejka bywa pełna: ponawiaj co minutę
+    for _ in range(150):  # kolejka bywa pełna: ponawiaj co minutę
         r = requests.post(f"{AGNES}/v1/videos", headers=head, json=body, timeout=120)
         if r.status_code not in (429, 503):
             break
